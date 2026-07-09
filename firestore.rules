@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Usage counters — written ONLY by the Cloud Function (Admin SDK
+    // bypasses these rules). Clients can read their own, never write.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Consultation requests — anyone can create, nobody can read/edit
+    // from the client. Read them in the Firebase Console or admin tools.
+    match /consultationRequests/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                      ['email', 'message', 'uid', 'rate', 'createdAt'])
+                    && request.resource.data.email is string
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() < 5000;
+      allow read, update, delete: if false;
+    }
+
+    // ---- "Run Payments with Stripe" extension collections ----
+    match /customers/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      match /checkout_sessions/{id} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+      match /subscriptions/{id} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+      }
+      match /payments/{id} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // Products/prices synced from Stripe (public, read-only)
+    match /products/{id} {
+      allow read: if true;
+      match /prices/{priceId} {
+        allow read: if true;
+      }
+    }
+  }
+}
