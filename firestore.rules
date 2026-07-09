@@ -20,6 +20,15 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    // Improvement suggestions — create-only, same idea as consultations
+    match /suggestions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                      ['message', 'uid', 'email', 'createdAt'])
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() < 5000;
+      allow read, update, delete: if false;
+    }
+
     // ---- "Run Payments with Stripe" extension collections ----
     match /customers/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;

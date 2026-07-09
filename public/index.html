@@ -323,11 +323,54 @@
   .btn-outline:hover{background:var(--indigo-tint)}
   .btn-outline:focus-visible{outline:3px solid var(--indigo-tint);outline-offset:2px;box-shadow:0 0 0 2px var(--indigo)}
 
+  .nav-link{
+    font-family:var(--font-body);font-weight:600;font-size:13px;
+    color:var(--ink-soft);text-decoration:none;padding:8px 10px;border-radius:8px;
+  }
+  .nav-link:hover{color:var(--indigo);background:var(--indigo-tint)}
+  .nav-link:focus-visible{outline:2px solid var(--indigo)}
+
+  /* ---------- Plans promo banner ---------- */
+  .promo{
+    margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(90deg,var(--indigo-tint),#F3F5FF);
+    border:1px solid #D8DEFA;border-radius:var(--radius);
+    padding:14px 18px;
+  }
+  .promo-text{font-size:14px;color:var(--ink)}
+  .promo-text strong{font-family:var(--font-display)}
+  .promo a{
+    margin-left:auto;font-family:var(--font-display);font-weight:600;font-size:14px;
+    color:#fff;background:var(--indigo);text-decoration:none;
+    padding:9px 18px;border-radius:9px;white-space:nowrap;
+  }
+  .promo a:hover{background:var(--indigo-deep)}
+  .promo a:focus-visible{outline:3px solid var(--indigo-tint);outline-offset:2px}
+  @media (max-width:560px){.promo a{margin-left:0}}
+
+  /* ---------- Help & feedback ---------- */
+  .help{margin-top:48px}
+  .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:760px){.help-grid{grid-template-columns:1fr}}
+  .help-card{padding:26px}
+  .help-card h3{font-family:var(--font-display);font-weight:600;font-size:17px;margin-bottom:6px}
+  .help-card p{font-size:14px;color:var(--ink-soft);margin-bottom:16px}
+  .mail-btn{
+    display:inline-block;font-family:var(--font-display);font-weight:600;font-size:15px;
+    color:var(--indigo);background:var(--indigo-tint);text-decoration:none;
+    padding:11px 20px;border-radius:9px;border:1px solid #D8DEFA;
+  }
+  .mail-btn:hover{background:#E2E7FF}
+  .mail-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
   footer{
     border-top:1px solid var(--line);background:var(--panel);
-    padding:20px 24px;text-align:center;
+    padding:24px;text-align:center;
     font-size:13px;color:var(--ink-soft);
   }
+  .footer-links{margin-bottom:8px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .footer-links a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+  .footer-links a:hover{color:var(--indigo);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -337,7 +380,8 @@
     <div class="logo-mark" aria-hidden="true">AB</div>
     <div class="logo-text">AppReview <span>Buddy</span></div>
     <div class="auth-area">
-      <span class="header-tag">for developers, by developers</span>
+      <a class="nav-link" href="#plans">Pricing</a>
+      <a class="nav-link" href="#help">Help</a>
       <span class="usage-pill" id="usage-pill" hidden></span>
       <span class="user-email" id="user-email" hidden></span>
       <button class="btn-small solid" id="signin-btn">Sign in</button>
@@ -372,6 +416,11 @@ We were unable to sign in with the demo account credentials you provided in App 
         <div class="error-box" id="error-box" role="alert"></div>
       </div>
 
+      <div class="promo" role="note">
+        <span class="promo-text"><strong>2 free analyses</strong> on every account · Pro <strong>$29/mo</strong> unlimited · 1-on-1 expert help <strong>$150/hr</strong></span>
+        <a href="#plans">See plans</a>
+      </div>
+
       <!-- Verdict ticket -->
       <div class="card" id="results" aria-live="polite">
         <div class="verdict-head">
@@ -404,7 +453,7 @@ We were unable to sign in with the demo account credentials you provided in App 
         </div>
 
         <div class="disclaimer">
-          Analysis is pattern-based and runs entirely in your browser — nothing you paste leaves this page. Always confirm against the official <strong>App Store Review Guidelines</strong> and your Resolution Center thread before resubmitting.
+          Your pasted text is sent securely to our analysis service (AI-assisted) to generate this result; we don't store the message itself. Always confirm against the official <strong>App Store Review Guidelines</strong> and your Resolution Center thread before resubmitting.
         </div>
       </div>
     </div>
@@ -445,6 +494,31 @@ We were unable to sign in with the demo account credentials you provided in App 
           <li>Written follow-up action plan</li>
         </ul>
         <button class="btn-outline" id="consult-btn">Request consultation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HELP & FEEDBACK ============ -->
+  <section class="help" id="help" aria-label="Help and feedback">
+    <div class="plans-head">
+      <h2>Help &amp; feedback</h2>
+      <p>Hit a bug, need a hand, or have an idea that would make AppReview Buddy better? We read everything.</p>
+    </div>
+    <div class="help-grid">
+      <div class="card help-card">
+        <h3>Found a bug or need help?</h3>
+        <p>Email us directly and we'll get back to you — include what you were doing when it happened and a screenshot if you can.</p>
+        <a class="mail-btn" href="mailto:support@ventroo.com?subject=AppReview%20Buddy%20—%20Bug%20report%20%2F%20Help&body=What%20happened%3A%0A%0AWhat%20I%20expected%3A%0A%0ABrowser%20%2F%20device%3A%0A">Email support@ventroo.com</a>
+      </div>
+      <div class="card help-card">
+        <h3>Suggest an improvement</h3>
+        <p>Tell us what feature or change would help you most.</p>
+        <div class="form-error" id="suggest-error"></div>
+        <div class="form-success" id="suggest-success">Thanks — suggestion received!</div>
+        <div class="field">
+          <textarea id="suggest-message" placeholder="e.g. Support pasting screenshots of the rejection, add Android/Google Play rejections…"></textarea>
+        </div>
+        <button class="btn-primary" id="suggest-submit" style="width:100%">Send suggestion</button>
       </div>
     </div>
   </section>
@@ -502,6 +576,12 @@ We were unable to sign in with the demo account credentials you provided in App 
 </div>
 
 <footer>
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="mailto:support@ventroo.com">support@ventroo.com</a>
+    <a href="#plans">Pricing</a>
+  </div>
   AppReview Buddy is an independent developer tool and is not affiliated with or endorsed by Apple Inc.
 </footer>
 
@@ -539,7 +619,7 @@ const STRIPE_PRICE_ID = "price_1TrMiVD3rmWGQDy9Gw1BSUMS";
 
 const FREE_LIMIT = 2;
 
-const firebaseReady = firebaseConfig.apiKey !== "AIzaSyCpynZZRmBESJLKH0u_Xj0cJab-2VVrAOE";
+const firebaseReady = true; // Firebase is configured
 let app, auth, db, fns, analyzeRejection;
 if (firebaseReady) {
   app = initializeApp(firebaseConfig);
@@ -693,10 +773,6 @@ function openPaywall(){ openModal("paywall-modal"); }
 
 async function startCheckout(){
   if (!firebaseReady || !currentUser){ setAuthMode("signup"); openModal("auth-modal"); return; }
-  if (STRIPE_PRICE_ID === "STRIPE_PRICE_ID"){
-    alert("Add your Stripe price ID to STRIPE_PRICE_ID in the script first.");
-    return;
-  }
   const upgradeBtns = [document.getElementById("upgrade-btn"), document.getElementById("paywall-upgrade")];
   upgradeBtns.forEach(b => { b.disabled = true; b.dataset.label = b.textContent; b.textContent = "Opening checkout…"; });
 
@@ -774,6 +850,35 @@ document.getElementById("consult-submit").addEventListener("click", async () => 
   } catch (err){
     console.error(err);
     errEl.textContent = "Couldn't send the request. Check your connection and Firestore rules, then try again.";
+    errEl.classList.add("visible");
+  }
+});
+
+/* ---------- Improvement suggestions ---------- */
+document.getElementById("suggest-submit").addEventListener("click", async () => {
+  const msgEl = document.getElementById("suggest-message");
+  const errEl = document.getElementById("suggest-error");
+  const okEl = document.getElementById("suggest-success");
+  errEl.classList.remove("visible"); okEl.classList.remove("visible");
+
+  const message = msgEl.value.trim();
+  if (!message){
+    errEl.textContent = "Write a quick note about what you'd like improved.";
+    errEl.classList.add("visible");
+    return;
+  }
+  try {
+    await addDoc(collection(db, "suggestions"), {
+      message,
+      uid: currentUser ? currentUser.uid : null,
+      email: currentUser ? currentUser.email : null,
+      createdAt: serverTimestamp()
+    });
+    okEl.classList.add("visible");
+    msgEl.value = "";
+  } catch (err){
+    console.error(err);
+    errEl.textContent = "Couldn't send that. Check your connection and try again.";
     errEl.classList.add("visible");
   }
 });

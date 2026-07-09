@@ -2,7 +2,8 @@
 
 Three files matter:
 
-- `appreview-buddy.html` — the app (host it on Firebase Hosting or anywhere)
+- `appreview-buddy.html` — the app. **Rename it to `index.html` when you deploy** (the privacy/terms pages link back to `index.html`)
+- `privacy.html`, `terms.html` — legal pages, linked from the footer
 - `functions/index.js` + `functions/package.json` — the Cloud Function that runs the analysis and enforces the free limit
 - `firestore.rules` — security rules
 
@@ -26,7 +27,18 @@ Three files matter:
    - Provide your Stripe **restricted API key** as prompted
 4. Follow the extension's post-install steps to add the **webhook** in Stripe (the extension shows the exact URL and events). This webhook is what writes `customers/{uid}/subscriptions` — the app treats any `active` or `trialing` subscription as Pro.
 
-## 3. Deploy the Cloud Function
+## 3. Add your OpenAI API key (server secret)
+
+The analysis is AI-first (gpt-4o-mini) with the keyword engine as automatic fallback. Your key lives only on the server:
+
+```bash
+firebase functions:secrets:set OPENAI_API_KEY
+# paste your sk-... key when prompted
+```
+
+Never put this key in the HTML file.
+
+## 4. Deploy the Cloud Function
 
 ```bash
 npm install -g firebase-tools
@@ -39,7 +51,7 @@ firebase deploy --only functions
 
 The function deploys to `us-central1`. If you change the region, also pass it to `getFunctions(app, "your-region")` in the HTML.
 
-## 4. Test the whole loop
+## 5. Test the whole loop
 
 1. Open the app, sign up with a test email.
 2. Run 2 analyses — the header pill counts down, Firestore shows `users/{uid}.analysesUsed`.
