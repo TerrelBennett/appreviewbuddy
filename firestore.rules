@@ -13,8 +13,10 @@ service cloud.firestore {
     // from the client. Read them in the Firebase Console or admin tools.
     match /consultationRequests/{id} {
       allow create: if request.resource.data.keys().hasOnly(
-                      ['email', 'message', 'uid', 'rate', 'createdAt'])
+                      ['email', 'phone', 'message', 'uid', 'rate', 'createdAt'])
                     && request.resource.data.email is string
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() < 30
                     && request.resource.data.message is string
                     && request.resource.data.message.size() < 5000;
       allow read, update, delete: if false;

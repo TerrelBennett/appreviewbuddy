@@ -568,6 +568,10 @@ We were unable to sign in with the demo account credentials you provided in App 
       <input type="email" id="consult-email" autocomplete="email">
     </div>
     <div class="field">
+      <label for="consult-phone">Phone number <span style="font-weight:400;color:var(--ink-soft)">— so we can call or text to schedule</span></label>
+      <input type="tel" id="consult-phone" autocomplete="tel" placeholder="+1 (555) 123-4567">
+    </div>
+    <div class="field">
       <label for="consult-message">What's going on with your submission?</label>
       <textarea id="consult-message" placeholder="e.g. Rejected twice under 4.3 for a white-label app, appeal denied, not sure what to change…"></textarea>
     </div>
@@ -821,15 +825,22 @@ document.getElementById("paywall-consult").addEventListener("click", () => {
 document.getElementById("consult-btn").addEventListener("click", () => openModal("consult-modal"));
 document.getElementById("consult-submit").addEventListener("click", async () => {
   const emailEl = document.getElementById("consult-email");
+  const phoneEl = document.getElementById("consult-phone");
   const msgEl = document.getElementById("consult-message");
   const errEl = document.getElementById("consult-error");
   const okEl = document.getElementById("consult-success");
   errEl.classList.remove("visible"); okEl.classList.remove("visible");
 
   const email = emailEl.value.trim();
+  const phone = phoneEl.value.trim();
   const message = msgEl.value.trim();
-  if (!email || !message){
-    errEl.textContent = "Add your email and a short description so we can help.";
+  if (!email || !phone || !message){
+    errEl.textContent = "Add your email, phone number, and a short description so we can schedule.";
+    errEl.classList.add("visible");
+    return;
+  }
+  if (phone.replace(/\D/g, "").length < 7){
+    errEl.textContent = "That phone number looks too short — double-check it.";
     errEl.classList.add("visible");
     return;
   }
@@ -840,13 +851,13 @@ document.getElementById("consult-submit").addEventListener("click", async () => 
   }
   try {
     await addDoc(collection(db, "consultationRequests"), {
-      email, message,
+      email, phone, message,
       uid: currentUser ? currentUser.uid : null,
       rate: "$150/hour",
       createdAt: serverTimestamp()
     });
     okEl.classList.add("visible");
-    msgEl.value = "";
+    msgEl.value = ""; phoneEl.value = "";
   } catch (err){
     console.error(err);
     errEl.textContent = "Couldn't send the request. Check your connection and Firestore rules, then try again.";
@@ -999,8 +1010,10 @@ analyzeBtn.addEventListener("click", async () => {
       openPaywall();
     } else if (err.code === "functions/unauthenticated") {
       setAuthMode("signin"); openModal("auth-modal");
+    } else if (err.code === "functions/internal" || err.code === "functions/not-found") {
+      showError("Couldn't reach the analysis service. If you're the site owner: check that the analyzeRejection function is deployed (Firebase Console → Functions) and view its logs.");
     } else {
-      showError("Analysis failed. Check your connection and try again — your pasted text is untouched.");
+      showError("Analysis failed (" + (err.code || err.message || "unknown error") + "). Try again in a moment — your pasted text is untouched.");
     }
   } finally {
     setLoading(false);
