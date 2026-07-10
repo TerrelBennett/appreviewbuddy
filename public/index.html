@@ -396,6 +396,7 @@
     <div class="eyebrow">App Store rejection decoder</div>
     <h1>Turn Apple's rejection into a fix list.</h1>
     <p>Paste the message from App Review below. AppReview Buddy translates it into plain English, pinpoints the likely cause, and gives you concrete steps toward your next "Ready for Sale."</p>
+    <p style="margin-top:10px;font-size:14px"><strong>This tool uses AI for fast responses.</strong> For expert advice from a former Apple App Reviewer with 10+ years experience, <a href="#plans" style="color:var(--indigo);font-weight:600">book a 1-on-1 call</a>.</p>
   </div>
 
   <div class="grid">
@@ -418,7 +419,7 @@ We were unable to sign in with the demo account credentials you provided in App 
       </div>
 
       <div class="promo" role="note">
-        <span class="promo-text"><strong>2 free analyses</strong> on every account · Pro <strong>$29/mo</strong> unlimited · 1-on-1 expert help <strong>$150/hr</strong></span>
+        <span class="promo-text"><strong>3 free analyses</strong> · <strong>$5</strong> per analysis after · 1-on-1 with a former Apple App Reviewer <strong>$149/hr</strong></span>
         <a href="#plans">See plans</a>
       </div>
 
@@ -453,6 +454,10 @@ We were unable to sign in with the demo account credentials you provided in App 
           <ul class="fix-list" id="fix-list"></ul>
         </div>
 
+        <div class="section" style="background:#FBFDFE">
+          <button class="btn-primary" id="results-consult-btn" style="width:100%;font-size:17px;padding:16px">Want better, human expert help? Book a call with Prior_Low_6269 (reddit)</button>
+          <p style="text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:8px">Former Apple App Reviewer · 10+ years experience · $149/hr</p>
+        </div>
         <div class="disclaimer">
           Your pasted text is sent securely to our analysis service (AI-assisted) to generate this result; we don't store the message itself. Always confirm against the official <strong>App Store Review Guidelines</strong> and your Resolution Center thread before resubmitting.
         </div>
@@ -470,25 +475,25 @@ We were unable to sign in with the demo account credentials you provided in App 
   <!-- ============ PLANS & CONSULTATION ============ -->
   <section class="plans" id="plans" aria-label="Pricing and consultation">
     <div class="plans-head">
-      <h2>Need more than two analyses?</h2>
-      <p>Every account gets 2 free analyses. Go Pro for unlimited access, or book time with a human who's shipped through App Review before.</p>
+      <h2>Need more than three analyses?</h2>
+      <p>Every account gets 3 free analyses, then it's $5 per analysis. This tool uses AI for fast responses — for expert advice from a former Apple App Reviewer with 10+ years experience, book a 1-on-1 call.</p>
     </div>
     <div class="plans-grid">
       <div class="card plan-card featured">
-        <div class="plan-eyebrow">Pro subscription</div>
-        <div class="plan-price">$29<span> / month</span></div>
-        <p class="plan-desc">For teams and indie devs who submit often.</p>
+        <div class="plan-eyebrow">Pay as you go</div>
+        <div class="plan-price">$5<span> / analysis</span></div>
+        <p class="plan-desc">Your first 3 analyses are free. After that, buy exactly what you need — no subscription.</p>
         <ul class="plan-features">
-          <li>Unlimited rejection analyses</li>
-          <li>Full pre-flight checklist access</li>
-          <li>Cancel anytime</li>
+          <li>AI-powered analysis in seconds</li>
+          <li>Credits never expire</li>
+          <li>No recurring charges</li>
         </ul>
-        <button class="btn-primary" id="upgrade-btn">Upgrade to Pro</button>
+        <button class="btn-primary" id="upgrade-btn">Buy an analysis — $5</button>
       </div>
       <div class="card plan-card">
         <div class="plan-eyebrow">1-on-1 consultation</div>
-        <div class="plan-price">$150<span> / hour</span></div>
-        <p class="plan-desc">A live, one-hour session digging into your specific rejection — screen share, Resolution Center strategy, and a resubmission plan.</p>
+        <div class="plan-price">$149<span> / hour</span></div>
+        <p class="plan-desc">A live session with a former Apple App Reviewer (10+ years experience) — screen share, Resolution Center strategy, and a resubmission plan.</p>
         <ul class="plan-features">
           <li>60-minute video call</li>
           <li>Review of your exact rejection & app</li>
@@ -550,9 +555,9 @@ We were unable to sign in with the demo account credentials you provided in App 
   <div class="modal">
     <button class="modal-close" data-close="paywall-modal" aria-label="Close">×</button>
     <h2 id="paywall-title">You've used your free analyses</h2>
-    <p class="modal-sub">You've hit the free limit of <strong>2 analyses</strong>. Upgrade to Pro for unlimited access — or book a 1-on-1 to solve this rejection with an expert.</p>
-    <button class="btn-primary" id="paywall-upgrade">Upgrade to Pro — $29/mo</button>
-    <p class="modal-alt">or <button id="paywall-consult">request a $150/hr consultation</button></p>
+    <p class="modal-sub">You've used your <strong>3 free analyses</strong>. Buy another for $5 — or book a 1-on-1 call with a former Apple App Reviewer to solve this rejection for good.</p>
+    <button class="btn-primary" id="paywall-upgrade">Buy 1 analysis — $5</button>
+    <p class="modal-alt">or <button id="paywall-consult">book a $149/hr consultation</button></p>
   </div>
 </div>
 
@@ -561,7 +566,7 @@ We were unable to sign in with the demo account credentials you provided in App 
   <div class="modal modal-wide">
     <button class="modal-close" data-close="consult-modal" aria-label="Close">×</button>
     <h2 id="consult-title">Request a 1-on-1 consultation</h2>
-    <p class="modal-sub">One hour, $150. Tell us about your rejection and we'll reply by email to schedule and take payment.</p>
+    <p class="modal-sub">One hour with a former Apple App Reviewer, $149 depending on scope. Tell us about your rejection and we'll reply by email to schedule and take payment.</p>
     <div class="form-error" id="consult-error"></div>
     <div class="form-success" id="consult-success">Request sent! We'll email you within one business day to schedule.</div>
     <div class="field">
@@ -576,7 +581,7 @@ We were unable to sign in with the demo account credentials you provided in App 
       <label for="consult-message">What's going on with your submission?</label>
       <textarea id="consult-message" placeholder="e.g. Rejected twice under 4.3 for a white-label app, appeal denied, not sure what to change…"></textarea>
     </div>
-    <button class="btn-primary" id="consult-submit">Send request — $150/hour</button>
+    <button class="btn-primary" id="consult-submit">Send request — $149/hour</button>
   </div>
 </div>
 
@@ -619,10 +624,11 @@ const firebaseConfig = {
   measurementId: "G-TH5421W6BY"
 };
 
-// From Stripe Dashboard → Products → your $29/mo product → the price's API ID
-const STRIPE_PRICE_ID = "price_1TrMiVD3rmWGQDy9Gw1BSUMS";
+// One-time $5 "single analysis" price — Stripe Dashboard → Products →
+// create "1 Analysis Credit" as a ONE-TIME $5 price and paste its API ID:
+const ANALYSIS_PRICE_ID = "price_1TrVC3D3rmWGQDy9lMju8AGR";
 
-const FREE_LIMIT = 2;
+const FREE_LIMIT = 3;
 
 const firebaseReady = true; // Firebase is configured
 let app, auth, db, fns, analyzeRejection;
@@ -636,7 +642,7 @@ if (firebaseReady) {
 
 /* ---------- App state ---------- */
 let currentUser = null;
-let userData = { analysesUsed: 0, pro: false };
+let userData = { analysesUsed: 0, credits: 0, pro: false };
 let unsubUserDoc = null;
 
 /* ---------- Modal helpers ---------- */
@@ -669,7 +675,9 @@ function renderAuthUI(){
       usagePill.classList.add("pro");
     } else {
       const left = Math.max(0, FREE_LIMIT - (userData.analysesUsed || 0));
-      usagePill.textContent = `FREE · ${left}/${FREE_LIMIT} left`;
+      usagePill.textContent = left > 0
+        ? `FREE · ${left}/${FREE_LIMIT} left`
+        : `CREDITS · ${userData.credits || 0}`;
       usagePill.classList.remove("pro");
     }
   }
@@ -686,6 +694,7 @@ if (firebaseReady){
       unsubUserDoc = onSnapshot(doc(db, "users", user.uid), snap => {
         const d = snap.data() || {};
         userData.analysesUsed = d.analysesUsed || 0;
+        userData.credits = d.credits || 0;
         renderAuthUI();
       });
       // Pro = an active/trialing subscription written by the Stripe extension
@@ -701,7 +710,7 @@ if (firebaseReady){
       closeModal("auth-modal");
       document.getElementById("consult-email").value = user.email || "";
     } else {
-      userData = { analysesUsed: 0, pro: false };
+      userData = { analysesUsed: 0, credits: 0, pro: false };
     }
     renderAuthUI();
   });
@@ -788,7 +797,8 @@ async function startCheckout(){
     const sessionRef = await addDoc(
       collection(db, "customers", currentUser.uid, "checkout_sessions"),
       {
-        price: STRIPE_PRICE_ID,
+        mode: "payment", // one-time $5 charge (not a subscription)
+        price: ANALYSIS_PRICE_ID,
         success_url: window.location.href,
         cancel_url: window.location.href,
         allow_promotion_codes: true
@@ -840,6 +850,7 @@ document.getElementById("manage-sub-btn").addEventListener("click", async () => 
 
 /* ---------- Consultation requests ---------- */
 document.getElementById("consult-btn").addEventListener("click", () => openModal("consult-modal"));
+document.getElementById("results-consult-btn").addEventListener("click", () => openModal("consult-modal"));
 document.getElementById("consult-submit").addEventListener("click", async () => {
   const emailEl = document.getElementById("consult-email");
   const phoneEl = document.getElementById("consult-phone");
@@ -870,7 +881,7 @@ document.getElementById("consult-submit").addEventListener("click", async () => 
     await addDoc(collection(db, "consultationRequests"), {
       email, phone, message,
       uid: currentUser ? currentUser.uid : null,
-      rate: "$150/hour",
+      rate: "$149-$199/hour",
       createdAt: serverTimestamp()
     });
     okEl.classList.add("visible");
@@ -915,8 +926,10 @@ document.getElementById("suggest-submit").addEventListener("click", async () => 
 function canAnalyze(){
   if (!firebaseReady) return false; // engine now lives server-side
   if (!currentUser){ setAuthMode("signup"); openModal("auth-modal"); return false; }
-  if (userData.pro) return true;
-  if ((userData.analysesUsed || 0) >= FREE_LIMIT){ openPaywall(); return false; }
+  if (userData.pro) return true; // grandfathered subscribers stay unlimited
+  const freeLeft = (userData.analysesUsed || 0) < FREE_LIMIT;
+  const hasCredits = (userData.credits || 0) > 0;
+  if (!freeLeft && !hasCredits){ openPaywall(); return false; }
   return true;
 }
 

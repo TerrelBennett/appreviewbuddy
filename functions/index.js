@@ -9,14 +9,14 @@
  *     so it can't be bypassed or raced from the client
  */
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
-const { onDocumentCreated } = require("firebase-functions/v2/firestore");
+const { onDocumentCreated, onDocumentWritten } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 
 admin.initializeApp();
 const db = admin.firestore();
 
-const FREE_LIMIT = 2;
+const FREE_LIMIT = 3;
 const NOTIFY_EMAIL = "support@ventroo.com";
 
 /* ---------- Email notifications (via the "Trigger Email" extension) ----------
@@ -54,6 +54,30 @@ exports.emailOnSuggestion = onDocumentCreated(
           `From: ${d.email || "anonymous"} (uid: ${d.uid || "—"})\n\n` +
           `${d.message || "—"}`,
       },
+    });
+  }
+);
+
+/* ---------- Grant 1 analysis credit per succeeded one-time payment ----------
+   The Stripe extension writes payment docs under customers/{uid}/payments.
+   We mark each doc creditGranted so retries/updates never double-credit.  */
+exports.grantCreditOnPayment = onDocumentWritten(
+  { document: "customers/{uid}/payments/{paymentId}", region: "us-central1" },
+  async (event) => {
+    const after = event.data.after;
+    if (!after.exists) return;
+    const payment = after.data();
+    if (payment.status !== "succeeded" || payment.creditGranted) return;
+
+    const uid = event.params.uid;
+    const userRef = db.collection("users").doc(uid);
+    await db.runTransaction(async (t) => {
+      const fresh = await t.get(after.ref);
+      if (!fresh.exists || fresh.data().creditGranted) return; // already handled
+      t.update(after.ref, { creditGranted: true });
+      t.set(userRef, {
+        credits: admin.firestore.FieldValue.increment(1),
+      }, { merge: true });
     });
   }
 );
@@ -313,23 +337,33 @@ exports.analyzeRejection = onCall({ region: "us-central1", secrets: [OPENAI_API_
     .get();
   const isPro = !subs.empty;
 
-  // 4) Free-tier metering, enforced in a transaction (tamper-proof)
+  // 4) Metering, enforced in a transaction (tamper-proof):
+  //    first FREE_LIMIT analyses are free, then each one spends a $5 credit
   if (!isPro) {
     const userRef = db.collection("users").doc(uid);
     await db.runTransaction(async (t) => {
       const snap = await t.get(userRef);
-      const used = (snap.exists && snap.data().analysesUsed) || 0;
-      if (used >= FREE_LIMIT) {
-        throw new HttpsError(
-          "resource-exhausted",
-          "Free limit reached. Upgrade to Pro for unlimited analyses."
-        );
-      }
-      t.set(userRef, {
-        analysesUsed: used + 1,
+      const d = snap.exists ? snap.data() : {};
+      const used = d.analysesUsed || 0;
+      const credits = d.credits || 0;
+
+      const update = {
         email: request.auth.token.email || null,
         lastAnalysisAt: admin.firestore.FieldValue.serverTimestamp(),
-      }, { merge: true });
+      };
+
+      if (used < FREE_LIMIT) {
+        update.analysesUsed = used + 1;          // spend a free analysis
+      } else if (credits > 0) {
+        update.analysesUsed = used + 1;
+        update.credits = credits - 1;            // spend a purchased $5 credit
+      } else {
+        throw new HttpsError(
+          "resource-exhausted",
+          "You've used your free analyses. Buy another for $5 or book a 1-on-1 call."
+        );
+      }
+      t.set(userRef, update, { merge: true });
     });
   }
 
