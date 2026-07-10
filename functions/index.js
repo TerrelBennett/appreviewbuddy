@@ -9,6 +9,7 @@
  *     so it can't be bypassed or raced from the client
  */
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { onDocumentCreated } = require("firebase-functions/v2/firestore");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
 
@@ -16,6 +17,46 @@ admin.initializeApp();
 const db = admin.firestore();
 
 const FREE_LIMIT = 2;
+const NOTIFY_EMAIL = "support@ventroo.com";
+
+/* ---------- Email notifications (via the "Trigger Email" extension) ----------
+   Install the firebase/firestore-send-email extension, set its collection
+   to "mail", and it will deliver anything these triggers write there.     */
+exports.emailOnConsultation = onDocumentCreated(
+  { document: "consultationRequests/{id}", region: "us-central1" },
+  async (event) => {
+    const d = event.data.data() || {};
+    await db.collection("mail").add({
+      to: [NOTIFY_EMAIL],
+      message: {
+        subject: `New $150/hr consultation request — ${d.email || "no email"}`,
+        text:
+          "New consultation request from AppReview Buddy\n\n" +
+          `Email: ${d.email || "—"}\n` +
+          `Phone: ${d.phone || "—"}\n` +
+          `Signed-in user: ${d.uid || "not signed in"}\n\n` +
+          `Message:\n${d.message || "—"}\n\n` +
+          "Reply to schedule and send a Stripe payment link for $150.",
+      },
+    });
+  }
+);
+
+exports.emailOnSuggestion = onDocumentCreated(
+  { document: "suggestions/{id}", region: "us-central1" },
+  async (event) => {
+    const d = event.data.data() || {};
+    await db.collection("mail").add({
+      to: [NOTIFY_EMAIL],
+      message: {
+        subject: "New improvement suggestion — AppReview Buddy",
+        text:
+          `From: ${d.email || "anonymous"} (uid: ${d.uid || "—"})\n\n` +
+          `${d.message || "—"}`,
+      },
+    });
+  }
+);
 
 // Set once with: firebase functions:secrets:set OPENAI_API_KEY
 const OPENAI_API_KEY = defineSecret("OPENAI_API_KEY");

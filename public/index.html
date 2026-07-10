@@ -384,6 +384,7 @@
       <a class="nav-link" href="#help">Help</a>
       <span class="usage-pill" id="usage-pill" hidden></span>
       <span class="user-email" id="user-email" hidden></span>
+      <button class="btn-small" id="manage-sub-btn" hidden>Manage subscription</button>
       <button class="btn-small solid" id="signin-btn">Sign in</button>
       <button class="btn-small" id="signout-btn" hidden>Sign out</button>
     </div>
@@ -660,6 +661,7 @@ function renderAuthUI(){
   signoutBtn.hidden = !signedIn;
   userEmailEl.hidden = !signedIn;
   usagePill.hidden = !signedIn;
+  document.getElementById("manage-sub-btn").hidden = !(signedIn && userData.pro);
   if (signedIn){
     userEmailEl.textContent = currentUser.email;
     if (userData.pro){
@@ -819,6 +821,21 @@ document.getElementById("paywall-upgrade").addEventListener("click", () => {
 });
 document.getElementById("paywall-consult").addEventListener("click", () => {
   closeModal("paywall-modal"); openModal("consult-modal");
+});
+
+/* ---------- Manage subscription (Stripe customer portal) ---------- */
+document.getElementById("manage-sub-btn").addEventListener("click", async () => {
+  const btn = document.getElementById("manage-sub-btn");
+  btn.disabled = true; btn.textContent = "Opening portal…";
+  try {
+    const createPortalLink = httpsCallable(fns, "ext-firestore-stripe-payments-createPortalLink");
+    const { data } = await createPortalLink({ returnUrl: window.location.href });
+    window.location.assign(data.url); // Stripe-hosted portal: update card, cancel, view invoices
+  } catch (err){
+    console.error(err);
+    alert("Couldn't open the billing portal. If you're the site owner, confirm the Stripe extension's createPortalLink function is deployed.");
+    btn.disabled = false; btn.textContent = "Manage subscription";
+  }
 });
 
 /* ---------- Consultation requests ---------- */
